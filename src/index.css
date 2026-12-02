@@ -1,0 +1,142 @@
+:root {
+  --saffron-primary: #c8641e;
+  --saffron-primary-hover: #a85014;
+  --saffron-gold: #e69d35;
+  --ember-dark: #2c1e16;
+  --cream-bg: #fcf8f3;
+  --warm-border: #eadfd3;
+}
+
+body {
+  background-color: var(--cream-bg);
+  background-image: radial-gradient(
+    circle at top right,
+    rgba(230, 157, 53, 0.12),
+    transparent 45%
+  );
+  color: var(--ember-dark);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+.brand-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: 0.2px;
+}
+
+/* Top Navigation Bar */
+.navbar-saffron {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--warm-border);
+}
+
+.brand-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--saffron-gold), var(--saffron-primary));
+  margin-right: 10px;
+}
+
+/* Primary Theme Buttons */
+.btn-saffron {
+  background-color: var(--saffron-primary);
+  border-color: var(--saffron-primary);
+  color: #ffffff;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-saffron:hover,
+.btn-saffron:focus {
+  background-color: var(--saffron-primary-hover);
+  border-color: var(--saffron-primary-hover);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(200, 100, 30, 0.24);
+}
+
+.btn-saffron:disabled {
+  background-color: var(--saffron-primary);
+  border-color: var(--saffron-primary);
+  opacity: 0.72;
+}
+
+.btn-outline-saffron {
+  border-color: var(--saffron-primary);
+  color: var(--saffron-primary);
+  font-weight: 500;
+}
+
+.btn-outline-saffron:hover {
+  background-color: var(--saffron-primary);
+  border-color: var(--saffron-primary);
+  color: #ffffff;
+}
+
+/* Centered Booking Card */
+.booking-card {
+  max-width: 600px;
+  width: 100%;
+  border: 1px solid var(--warm-border);
+  border-radius: 1rem;
+  box-shadow: 0 14px 36px rgba(44, 30, 22, 0.08);
+  background-color: #ffffff;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--saffron-gold);
+  box-shadow: 0 0 0 0.2rem rgba(200, 100, 30, 0.16);
+}
+
+.nav-tabs .nav-link.active {
+  border-color: var(--warm-border) var(--warm-border) #ffffff;
+  color: var(--saffron-primary-hover) !important;
+  font-weight: 600;
+}
+
+/* Entrance Transitions: Fade-in & Slide-up */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-delay-1 {
+  animation-delay: 0.12s;
+}
+
+.animate-delay-2 {
+  animation-delay: 0.22s;
+}
+
+/* Admin Table Styling */
+.reservations-card {
+  border: 1px solid var(--warm-border);
+  border-radius: 1rem;
+  box-shadow: 0 12px 32px rgba(44, 30, 22, 0.07);
+}
+
+.badge-ref {
+  background-color: #fdf1e6;
+  color: var(--saffron-primary-hover);
+  border: 1px solid #f4d2b5;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-slide-up {
+    animation: none;
+  }
+}
