@@ -254,6 +254,7 @@ function App() {
         {activeView === 'reservations' && currentStaff && (
           <ReservationsList
             bookings={bookings}
+            setBookings={setBookings}
             isFetching={isFetchingBookings}
             errorMessage={bookingsError}
             onRefresh={fetchBookings}
