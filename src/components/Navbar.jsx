@@ -75,7 +75,7 @@ function Navbar({
               )}
 
               <span className="badge text-bg-light border text-secondary px-2 py-2 d-none d-lg-inline-flex align-items-center">
-                {currentStaff.worker_id} &middot; {currentStaff.role}
+                {currentStaff.workerId} &middot; {currentStaff.role}
               </span>
 
               <button

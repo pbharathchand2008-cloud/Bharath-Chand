@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const INITIAL_STAFF_FORM = {
   workerId: '',
@@ -14,12 +14,25 @@ function ManageStaff({
   onRefresh,
   onAddStaff,
   onRemoveStaff,
+  onUnauthorizedRedirect,
 }) {
   const [formData, setFormData] = useState(INITIAL_STAFF_FORM);
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [removingWorkerId, setRemovingWorkerId] = useState('');
+
+  const isManager = currentStaff?.role === 'Manager';
+
+  useEffect(() => {
+    if (!isManager && typeof onUnauthorizedRedirect === 'function') {
+      onUnauthorizedRedirect();
+    }
+  }, [isManager, onUnauthorizedRedirect]);
+
+  if (!isManager) {
+    return null;
+  }
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -35,6 +48,12 @@ function ManageStaff({
     event.preventDefault();
     setErrorMessage('');
     setSuccessMessage('');
+
+    if (!formData.workerId.trim() || !formData.name.trim()) {
+      setErrorMessage('Worker ID and Staff Name are required.');
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -229,7 +248,9 @@ function ManageStaff({
                 </thead>
                 <tbody>
                   {staffList.map((member) => {
-                    const isSelf = member.worker_id === currentStaff?.worker_id;
+                    const isSelf = member.worker_id === currentStaff?.workerId;
+                    const isOwner = member.worker_id === 'OWNER-001';
+                    const isProtected = isSelf || isOwner;
                     const isRemoving = removingWorkerId === member.worker_id;
 
                     return (
@@ -255,16 +276,20 @@ function ManageStaff({
                           <button
                             type="button"
                             className="btn btn-outline-danger btn-sm"
-                            disabled={isSelf || isRemoving}
+                            disabled={isProtected || isRemoving}
                             title={
                               isSelf
                                 ? 'You cannot remove your own active Worker ID.'
-                                : `Remove ${member.worker_id}`
+                                : isOwner
+                                  ? 'Primary owner account (OWNER-001) cannot be removed.'
+                                  : `Remove ${member.worker_id}`
                             }
                             onClick={() => handleRemove(member.worker_id)}
                           >
                             {isSelf ? (
                               'Current User'
+                            ) : isOwner ? (
+                              'Protected'
                             ) : isRemoving ? (
                               <>
                                 <span

@@ -18,6 +18,16 @@ function WorkerLoginModal({ isOpen, onClose, onLogin }) {
       inputRef.current?.focus();
     }, 50);
 
+    return () => {
+      clearTimeout(focusTimer);
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
     function handleKeyDown(event) {
       if (event.key === 'Escape' && !isVerifying) {
         onClose();
@@ -26,7 +36,6 @@ function WorkerLoginModal({ isOpen, onClose, onLogin }) {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      clearTimeout(focusTimer);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, isVerifying, onClose]);
