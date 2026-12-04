@@ -17,6 +17,7 @@ body {
   color: var(--ember-dark);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 .brand-heading {
@@ -33,11 +34,41 @@ body {
 
 .brand-dot {
   display: inline-block;
+  flex-shrink: 0;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--saffron-gold), var(--saffron-primary));
   margin-right: 10px;
+}
+
+.navbar-brand-btn {
+  font-size: 1.15rem;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+@media (min-width: 768px) {
+  .navbar-brand-btn {
+    font-size: 1.45rem;
+  }
+}
+
+.nav-action-pill {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.role-status-badge {
+  background-color: var(--cream-bg);
+  border: 1px solid var(--warm-border);
+  color: var(--ember-dark);
+  font-weight: 500;
+  font-size: 0.78rem;
+  white-space: nowrap;
 }
 
 /* Primary Theme Buttons */
@@ -121,11 +152,24 @@ body {
   animation-delay: 0.22s;
 }
 
-/* Admin Table Styling */
+/* Admin Table & Responsive Cards */
 .reservations-card {
   border: 1px solid var(--warm-border);
   border-radius: 1rem;
   box-shadow: 0 12px 32px rgba(44, 30, 22, 0.07);
+}
+
+.summary-stat-box {
+  background-color: var(--cream-bg);
+  border: 1px solid var(--warm-border);
+  border-radius: 0.75rem;
+}
+
+.mobile-record-card {
+  background-color: #ffffff;
+  border: 1px solid var(--warm-border);
+  border-radius: 0.85rem;
+  box-shadow: 0 4px 14px rgba(44, 30, 22, 0.04);
 }
 
 .badge-ref {

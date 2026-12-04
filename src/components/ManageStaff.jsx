@@ -85,9 +85,9 @@ function ManageStaff({
   }
 
   return (
-    <div className="row g-4 animate-fade-slide-up animate-delay-1">
-      <div className="col-lg-5">
-        <div className="card reservations-card bg-white p-4 h-100">
+    <div className="row g-3 g-md-4 animate-fade-slide-up animate-delay-1">
+      <div className="col-12 col-lg-5">
+        <div className="card reservations-card bg-white p-3 p-md-4 h-100">
           <h2 className="h4 brand-heading fw-bold mb-1">Add Worker ID</h2>
           <p className="text-secondary small mb-4">
             Authorize a new staff member or manager to access the admin dashboard.
@@ -179,8 +179,8 @@ function ManageStaff({
         </div>
       </div>
 
-      <div className="col-lg-7">
-        <div className="card reservations-card bg-white p-4 h-100">
+      <div className="col-12 col-lg-7">
+        <div className="card reservations-card bg-white p-3 p-md-4 h-100">
           <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <div>
               <h2 className="h4 brand-heading fw-bold mb-1">Authorized Staff</h2>
@@ -230,86 +230,158 @@ function ManageStaff({
                 No active staff members found
               </p>
               <p className="text-secondary small mb-0">
-                Add a Worker ID using the form on the left.
+                Add a Worker ID using the form above.
               </p>
             </div>
           ) : (
-            <div className="table-responsive">
-              <table className="table table-hover align-middle mb-0">
-                <thead className="table-light">
-                  <tr>
-                    <th scope="col">Worker ID</th>
-                    <th scope="col">Name</th>
-                    <th scope="col">Role</th>
-                    <th scope="col" className="text-end">
-                      Action
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {staffList.map((member) => {
-                    const isSelf = member.worker_id === currentStaff?.workerId;
-                    const isOwner = member.worker_id === 'OWNER-001';
-                    const isProtected = isSelf || isOwner;
-                    const isRemoving = removingWorkerId === member.worker_id;
+            <>
+              {/* Mobile Stacked Staff Cards (< 768px) */}
+              <div className="d-md-none d-flex flex-column gap-3">
+                {staffList.map((member) => {
+                  const isSelf = member.worker_id === currentStaff?.workerId;
+                  const isOwner = member.worker_id === 'OWNER-001';
+                  const isProtected = isSelf || isOwner;
+                  const isRemoving = removingWorkerId === member.worker_id;
 
-                    return (
-                      <tr key={member.id || member.worker_id}>
-                        <td>
-                          <span className="badge badge-ref rounded-pill px-2 py-1">
-                            {member.worker_id}
-                          </span>
-                        </td>
-                        <td className="fw-medium">{member.name}</td>
-                        <td>
-                          <span
-                            className={`badge rounded-pill ${
-                              member.role === 'Manager'
-                                ? 'text-bg-dark'
-                                : 'text-bg-secondary'
-                            }`}
-                          >
-                            {member.role}
-                          </span>
-                        </td>
-                        <td className="text-end">
-                          <button
-                            type="button"
-                            className="btn btn-outline-danger btn-sm"
-                            disabled={isProtected || isRemoving}
-                            title={
-                              isSelf
-                                ? 'You cannot remove your own active Worker ID.'
-                                : isOwner
-                                  ? 'Primary owner account (OWNER-001) cannot be removed.'
-                                  : `Remove ${member.worker_id}`
-                            }
-                            onClick={() => handleRemove(member.worker_id)}
-                          >
-                            {isSelf ? (
-                              'Current User'
-                            ) : isOwner ? (
-                              'Protected'
-                            ) : isRemoving ? (
-                              <>
-                                <span
-                                  className="spinner-border spinner-border-sm me-1"
-                                  role="status"
-                                  aria-hidden="true"
-                                />
-                                Removing...
-                              </>
-                            ) : (
-                              'Remove'
-                            )}
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                  return (
+                    <article
+                      key={member.id || member.worker_id}
+                      className="mobile-record-card p-3"
+                    >
+                      <div className="d-flex justify-content-between align-items-center gap-2 mb-2">
+                        <span className="badge badge-ref rounded-pill px-2 py-1">
+                          {member.worker_id}
+                        </span>
+                        <span
+                          className={`badge rounded-pill ${
+                            member.role === 'Manager'
+                              ? 'text-bg-dark'
+                              : 'text-bg-secondary'
+                          }`}
+                        >
+                          {member.role}
+                        </span>
+                      </div>
+
+                      <div className="d-flex justify-content-between align-items-center gap-2">
+                        <span className="fw-medium text-dark text-break">
+                          {member.name}
+                        </span>
+
+                        <button
+                          type="button"
+                          className="btn btn-outline-danger btn-sm text-nowrap"
+                          disabled={isProtected || isRemoving}
+                          title={
+                            isSelf
+                              ? 'You cannot remove your own active Worker ID.'
+                              : isOwner
+                                ? 'Primary owner account (OWNER-001) cannot be removed.'
+                                : `Remove ${member.worker_id}`
+                          }
+                          onClick={() => handleRemove(member.worker_id)}
+                        >
+                          {isSelf ? (
+                            'Current User'
+                          ) : isOwner ? (
+                            'Protected'
+                          ) : isRemoving ? (
+                            <>
+                              <span
+                                className="spinner-border spinner-border-sm me-1"
+                                role="status"
+                                aria-hidden="true"
+                              />
+                              Removing...
+                            </>
+                          ) : (
+                            'Remove'
+                          )}
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Staff Table (>= 768px) */}
+              <div className="table-responsive d-none d-md-block">
+                <table className="table table-hover align-middle mb-0">
+                  <thead className="table-light">
+                    <tr>
+                      <th scope="col">Worker ID</th>
+                      <th scope="col">Name</th>
+                      <th scope="col">Role</th>
+                      <th scope="col" className="text-end">
+                        Action
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {staffList.map((member) => {
+                      const isSelf = member.worker_id === currentStaff?.workerId;
+                      const isOwner = member.worker_id === 'OWNER-001';
+                      const isProtected = isSelf || isOwner;
+                      const isRemoving = removingWorkerId === member.worker_id;
+
+                      return (
+                        <tr key={member.id || member.worker_id}>
+                          <td>
+                            <span className="badge badge-ref rounded-pill px-2 py-1">
+                              {member.worker_id}
+                            </span>
+                          </td>
+                          <td className="fw-medium">{member.name}</td>
+                          <td>
+                            <span
+                              className={`badge rounded-pill ${
+                                member.role === 'Manager'
+                                  ? 'text-bg-dark'
+                                  : 'text-bg-secondary'
+                              }`}
+                            >
+                              {member.role}
+                            </span>
+                          </td>
+                          <td className="text-end">
+                            <button
+                              type="button"
+                              className="btn btn-outline-danger btn-sm"
+                              disabled={isProtected || isRemoving}
+                              title={
+                                isSelf
+                                  ? 'You cannot remove your own active Worker ID.'
+                                  : isOwner
+                                    ? 'Primary owner account (OWNER-001) cannot be removed.'
+                                    : `Remove ${member.worker_id}`
+                              }
+                              onClick={() => handleRemove(member.worker_id)}
+                            >
+                              {isSelf ? (
+                                'Current User'
+                              ) : isOwner ? (
+                                'Protected'
+                              ) : isRemoving ? (
+                                <>
+                                  <span
+                                    className="spinner-border spinner-border-sm me-1"
+                                    role="status"
+                                    aria-hidden="true"
+                                  />
+                                  Removing...
+                                </>
+                              ) : (
+                                'Remove'
+                              )}
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </div>
       </div>
